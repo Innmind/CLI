@@ -43,6 +43,11 @@ final class GlobalEnvironment implements Implementation
     ) {
     }
 
+    /**
+     * @psalm-suppress ImpureFunctionCall
+     * @psalm-suppress ImpureMethodCall
+     * @psalm-suppress ImpureGlobalVariable
+     */
     public static function of(IO $io): self
     {
         /**

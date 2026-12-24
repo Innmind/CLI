@@ -30,10 +30,11 @@ final class PackArgument implements Input
 
     /**
      * @psalm-pure
+     *
+     * @return Maybe<self>
      */
     public static function of(Str $pattern): Maybe
     {
-        /** @var Maybe<Input> */
         return Maybe::just($pattern)
             ->filter(static fn($pattern) => $pattern->matches('~^\.\.\.[a-zA-Z0-9]+$~'))
             ->map(static fn($pattern) => $pattern->drop(3))

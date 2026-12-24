@@ -4,7 +4,7 @@ declare(strict_types = 1);
 namespace Innmind\CLI\Command\Pattern;
 
 use Innmind\CLI\Command\Usage;
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Sequence,
@@ -66,7 +66,7 @@ final class OptionWithValue implements Input
             ->get('short')
             ->filter(static fn($short) => !$short->empty())
             ->map(static fn($short) => $short->drop(1)->dropEnd(1)->toString())
-            ->keep(Is::string()->nonEmpty()->asPredicate())
+            ->keep(Type::string()->nonEmpty()->asPredicate())
             ->match(
                 static fn($short) => $short,
                 static fn() => null,
@@ -75,7 +75,7 @@ final class OptionWithValue implements Input
         return $parts
             ->get('name')
             ->map(static fn($name) => $name->drop(2)->toString())
-            ->keep(Is::string()->nonEmpty()->asPredicate())
+            ->keep(Type::string()->nonEmpty()->asPredicate())
             ->map(static fn($name) => new self($name, $short));
     }
 
@@ -127,16 +127,16 @@ final class OptionWithValue implements Input
                             ->find(static fn($value) => $value instanceof Identity)
                             ->keep(Instance::of(Identity::class))
                             ->map(static fn($value): mixed => $value->unwrap())
-                            ->keep(Is::string()->asPredicate())
+                            ->keep(Type::string()->asPredicate())
                             ->map(fn($value) => [
-                                $arguments->keep(Is::string()->asPredicate()),
+                                $arguments->keep(Type::string()->asPredicate()),
                                 ($options)($this->name, $value),
                             ])
                             ->match(
                                 static fn($found) => $found,
                                 fn() => [ // if there is no _next_ argument
                                     $arguments
-                                        ->keep(Is::string()->asPredicate())
+                                        ->keep(Type::string()->asPredicate())
                                         ->dropEnd(1),
                                     ($options)($this->name, ''), // if there is no next argument then empty string to be coherent with the annotation -{option}={value}
                                 ],

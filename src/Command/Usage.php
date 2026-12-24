@@ -11,7 +11,7 @@ use Innmind\CLI\{
     Command\Pattern\OptionWithValue,
     Command\Pattern\Inputs,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Sequence,
     Str,
@@ -111,7 +111,7 @@ final class Usage
             ->map(static fn($line) => $line->split(' '))
             ->flatMap(static fn($parts) => $parts->first())
             ->map(static fn($name) => $name->toString())
-            ->keep(Is::string()->nonEmpty()->asPredicate())
+            ->keep(Type::string()->nonEmpty()->asPredicate())
             ->match(
                 static fn($name) => $name,
                 static fn() => throw new \LogicException('Command name not found'),

@@ -7,7 +7,7 @@ use Innmind\CLI\{
     Command\Usage,
     Exception\MissingArgument,
 };
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Sequence,
@@ -59,7 +59,7 @@ final class RequiredArgument implements Input
         return Maybe::just($pattern)
             ->filter(static fn($pattern) => $pattern->matches('~^[a-zA-Z0-9]+$~'))
             ->map(static fn($pattern) => $pattern->toString())
-            ->keep(Is::string()->nonEmpty()->asPredicate())
+            ->keep(Type::string()->nonEmpty()->asPredicate())
             ->map(static fn($pattern) => new self($pattern));
     }
 
