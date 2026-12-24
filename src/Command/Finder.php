@@ -39,7 +39,7 @@ final class Finder
 
         $usage = $maybe->usage();
 
-        if ($usage->is($command)) {
+        if ($usage->equals($command)) {
             return new self(
                 $maybe,
                 Sequence::of(),
