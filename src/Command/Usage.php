@@ -307,7 +307,7 @@ final class Usage
     /**
      * @internal
      */
-    public function is(string $command): bool
+    public function equals(string $command): bool
     {
         return $this->name === $command;
     }
