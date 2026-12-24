@@ -37,6 +37,9 @@ final class Commands
         return self::find($env, $this->commands);
     }
 
+    /**
+     * @no-named-arguments
+     */
     #[\NoDiscard]
     public static function of(Command $command, Command ...$commands): self
     {

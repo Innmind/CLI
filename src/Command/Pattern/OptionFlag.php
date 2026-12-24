@@ -4,7 +4,7 @@ declare(strict_types = 1);
 namespace Innmind\CLI\Command\Pattern;
 
 use Innmind\CLI\Command\Usage;
-use Innmind\Validation\Is;
+use Innmind\Validation\Type;
 use Innmind\Immutable\{
     Str,
     Sequence,
@@ -64,7 +64,7 @@ final class OptionFlag implements Input
             ->get('short')
             ->filter(static fn($short) => !$short->empty())
             ->map(static fn($short) => $short->drop(1)->dropEnd(1)->toString())
-            ->keep(Is::string()->nonEmpty()->asPredicate())
+            ->keep(Type::string()->nonEmpty()->asPredicate())
             ->match(
                 static fn($short) => $short,
                 static fn() => null,
@@ -73,7 +73,7 @@ final class OptionFlag implements Input
         return $parts
             ->get('name')
             ->map(static fn($name) => $name->drop(2)->toString())
-            ->keep(Is::string()->nonEmpty()->asPredicate())
+            ->keep(Type::string()->nonEmpty()->asPredicate())
             ->map(static fn($name) => new self($name, $short));
     }
 
